@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: mini dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="/_sites.js"></script>
+</head>
+<body>
+<main>
+  <h1>Mini dashboard</h1>
+  <section class="tiles">
+    <div class="tile"><span>Clicks</span><strong id="clicks">–</strong><button id="inc">+1</button></div>
+    <div class="tile"><span>Messages</span><strong id="count">–</strong></div>
+  </section>
+  <section class="chat">
+    <h2>Chat</h2>
+    <ul id="messages"></ul>
+    <form id="form">
+      <input id="text" placeholder="Message…" autocomplete="off" required>
+      <button>Send</button>
+    </form>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  async function render() {
+    $("clicks").textContent = (await sites.kv.get("clicks")) ?? 0;
+    const messages = (await sites.kv.get("messages")) ?? [];
+    $("count").textContent = messages.length;
+    $("messages").replaceChildren(...messages.slice(-50).map((m) => {
+      const li = document.createElement("li");
+      li.textContent = `${new Date(m.at).toLocaleTimeString()}  ${m.text}`;
+      return li;
+    }));
+  }
+
+  $("inc").onclick = async () => {
+    await sites.kv.set("clicks", ((await sites.kv.get("clicks")) ?? 0) + 1);
+    render();
+  };
+
+  $("form").onsubmit = async (e) => {
+    e.preventDefault();
+    const messages = (await sites.kv.get("messages")) ?? [];
+    messages.push({ text: $("text").value, at: Date.now() });
+    await sites.kv.set("messages", messages);
+    $("text").value = "";
+    render();
+  };
+
+  render();
+  setInterval(render, 5000);
+</script>
+</body>
+</html>

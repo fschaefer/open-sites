@@ -1,0 +1,12 @@
+:root { color-scheme: light dark; --line: #8884; --accent: #3a63d8; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.tile span { opacity: .7; font-size: 13px; }
+.tile strong { font-size: 28px; }
+.chat ul { list-style: none; padding: 0; border: 1px solid var(--line); border-radius: 10px; min-height: 120px; max-height: 320px; overflow: auto; }
+.chat li { padding: 6px 12px; border-bottom: 1px solid var(--line); white-space: pre-wrap; }
+form { display: flex; gap: 8px; }
+input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); font: inherit; }
+button { padding: 8px 14px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }

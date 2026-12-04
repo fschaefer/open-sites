@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="drawio" version="26.0.0">
+  <diagram name="Architecture" id="open-sites-arch">
+    <mxGraphModel dx="1340" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1320" pageHeight="560" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="agent" value="&lt;b&gt;AI Agent&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#4a5568&quot; style=&quot;font-size:11px&quot;&gt;SKILL.md · publish.py · curl&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;fontColor=#1a202c;" vertex="1" parent="1">
+          <mxGeometry x="40" y="70" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="browser" value="&lt;b&gt;Browser&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#4a5568&quot; style=&quot;font-size:11px&quot;&gt;LAN · Tailscale&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;fontColor=#1a202c;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="210" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="container" value="open-sites Container  (Docker · non-root · read-only)" style="swimlane;startSize=32;rounded=1;arcSize=4;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f8f9fa;strokeColor=#666666;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontStyle=1;fontColor=#1a202c;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="370" y="30" width="380" height="480" as="geometry" />
+        </mxCell>
+
+        <mxCell id="private_app" value="&lt;b&gt;Private App · :8000&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;/api/* (Bearer Auth) · /docs · /openapi.json&lt;br&gt;/ index · /s/&amp;lt;slug&amp;gt;/ · /s/&amp;lt;slug&amp;gt;/_api/kv&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;fontColor=#1a202c;" vertex="1" parent="container">
+          <mxGeometry x="30" y="40" width="320" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="storage" value="&lt;b&gt;/data Volume&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;sites/&amp;lt;slug&amp;gt;/{site.json, files/, kv/}&lt;/font&gt;" style="shape=cylinder3;whiteSpace=wrap;html=1;convertToSvg=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=1.5;fontFamily=Helvetica;fontSize=12;fontColor=#1a202c;" vertex="1" parent="container">
+          <mxGeometry x="60" y="230" width="260" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="public_app" value="&lt;b&gt;Public Share App · :8001  (Isolated)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;/p/&amp;lt;token&amp;gt;/ · /p/&amp;lt;token&amp;gt;/_api/kv&lt;br&gt;No /api · No / · No /docs · No /s/&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;fontColor=#1a202c;" vertex="1" parent="container">
+          <mxGeometry x="30" y="360" width="320" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tunnel" value="&lt;b&gt;Tunnel (optional)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#4a5568&quot; style=&quot;font-size:11px&quot;&gt;Cloudflare · Funnel · ngrok&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;fontColor=#1a202c;" vertex="1" parent="1">
+          <mxGeometry x="850" y="400" width="180" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="visitor" value="&lt;b&gt;External Visitor&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#4a5568&quot; style=&quot;font-size:11px&quot;&gt;Public Internet&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;fontFamily=Helvetica;fontSize=13;fontColor=#1a202c;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="400" width="160" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_agent" value="Bearer API Key" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;endArrow=block;endSize=8;strokeWidth=1.5;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.2143;entryDx=0;entryDy=0;" edge="1" parent="1" source="agent" target="private_app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_browser" value="HTTP / Tailnet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;endArrow=block;endSize=8;strokeWidth=1.5;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.7857;entryDx=0;entryDy=0;" edge="1" parent="1" source="browser" target="private_app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_priv_store" value="read / write" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;endArrow=block;endSize=8;startArrow=block;startSize=8;strokeWidth=1.5;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontColor=#333333;labelBackgroundColor=#f8f9fa;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="container" source="private_app" target="storage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="46" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_pub_store" value="read + KV policy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;endArrow=block;endSize=8;strokeWidth=1.5;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontColor=#333333;labelBackgroundColor=#f8f9fa;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="container" source="public_app" target="storage">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="58" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_visitor" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;endArrow=block;endSize=8;strokeWidth=1.5;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="visitor" target="tunnel">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_tunnel" value="HTTP :8001" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;convertToSvg=1;endArrow=block;endSize=8;strokeWidth=1.5;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontColor=#333333;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="tunnel" target="public_app">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="legend" value="Legend" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;convertToSvg=1;fillColor=none;strokeColor=#999999;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontFamily=Helvetica;fontSize=11;fontStyle=1;fontColor=#333333;pointerEvents=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="210" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" value="" style="rounded=1;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="legend">
+          <mxGeometry x="12" y="32" width="26" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1t" value="Private client" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#333333;" vertex="1" parent="legend">
+          <mxGeometry x="46" y="29" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" value="" style="rounded=1;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" vertex="1" parent="legend">
+          <mxGeometry x="12" y="58" width="26" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2t" value="Private app (:8000)" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#333333;" vertex="1" parent="legend">
+          <mxGeometry x="46" y="55" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" value="" style="rounded=1;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="legend">
+          <mxGeometry x="12" y="84" width="26" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3t" value="Isolated share app (:8001)" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#333333;" vertex="1" parent="legend">
+          <mxGeometry x="46" y="81" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" value="" style="rounded=1;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="legend">
+          <mxGeometry x="12" y="110" width="26" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4t" value="Persistent volume" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#333333;" vertex="1" parent="legend">
+          <mxGeometry x="46" y="107" width="150" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5" value="" style="rounded=1;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="legend">
+          <mxGeometry x="12" y="136" width="26" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5t" value="Optional tunnel" style="text;html=1;convertToSvg=1;align=left;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=#333333;" vertex="1" parent="legend">
+          <mxGeometry x="46" y="133" width="150" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
